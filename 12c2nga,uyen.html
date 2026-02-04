@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Thời Trang Phong Cách</title>
+  <meta name="description" content="Mẫu thời trang đơn giản, reponsive" />
+  <style>
+    /* Reset cơ bản */
+    *{box-sizing:border-box;margin:0;padding:0}
+    html,body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;line-height:1.4;color:#222}
+    a{color:inherit;text-decoration:none}
+
+    /* Container */
+    .container{max-width:1100px;margin:0 auto;padding:24px}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{font-weight:700;font-size:1.25rem;letter-spacing:0.6px}
+    nav ul{display:flex;gap:16px;list-style:none}
+    nav a{padding:8px 10px;border-radius:8px}
+    nav a:hover{background:#f4f4f6}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin:28px 0}
+    .hero .title{font-size:clamp(1.6rem,3.4vw,2.6rem);font-weight:800;line-height:1.05}
+    .hero p{margin-top:12px;color:#555}
+    .hero .cta{margin-top:18px}
+    .btn{display:inline-block;padding:10px 16px;border-radius:10px;font-weight:600;background:#111;color:#fff}
+    .btn.secondary{background:transparent;color:#111;border:1px solid #ddd}
+    .hero-image{border-radius:12px;overflow:hidden;height:320px;background:linear-gradient(120deg,#f5f0ff,#fff1f0);display:flex;align-items:center;justify-content:center}
+
+    /* Grid sản phẩm */
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px;margin:22px 0}
+    .card{background:#fff;border-radius:12px;padding:12px;box-shadow:0 6px 18px rgba(16,24,40,0.06);transition:transform .18s ease, box-shadow .18s ease}
+    .card:hover{transform:translateY(-6px);box-shadow:0 10px 30px rgba(16,24,40,0.12)}
+    .card img{width:100%;height:200px;object-fit:cover;border-radius:8px}
+    .card .meta{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+    .price{font-weight:700}
+    .tag{font-size:12px;padding:4px 8px;border-radius:999px;background:#f3f4f6;color:#374151}
+
+    /* Filter bar */
+    .filters{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}
+    .search{flex:1;min-width:220px}
+    .search input{width:100%;padding:10px;border-radius:10px;border:1px solid #e6e6ef}
+
+    /* Footer */
+    footer{border-top:1px solid #eee;padding:22px 0;margin-top:28px;color:#555}
+
+    /* Responsive */
+    @media(max-width:880px){.hero{grid-template-columns:1fr;}.hero-image{height:220px}.hero .title{font-size:1.6rem}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">OVERDOSE</div>
+      <nav>
+        <ul>
+          <li><a href="#">Trang chủ</a></li>
+          <li><a href="#collection">Bộ sưu tập</a></li>
+          <li><a href="#about">Giới thiệu</a></li>
+          <li><a href="#contact">Liên hệ</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1 class="title">Bộ sưu tập thời trang mùa mới — Phong cách tối giản, sang trọng</h1>
+        <p>Khám phá những xu hướng thời trang mới nhất mang lại vẻ năng động, tự tin phù hợp với phong cách của từng bạn trẻ.</p>
+        <div class="cta">
+          <a class="btn" href="#collection">Khám phá ngay</a>
+          <a class="btn secondary" href="#about" style="margin-left:12px">Tìm hiểu</a>
+        </div>
+      </div>
+      <div class="hero-image" aria-hidden="true">
+        <!-- Ảnh minh họa: dùng placeholder hoặc thay thành ảnh thật -->
+        <img src="https://share.google/iii3lYOxdib418AAR" alt="Mẫu thời trang" style="width:100%;height:100%;object-fit:cover">
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="filters">
+        <div class="search">
+          <input id="searchInput" placeholder="Tìm kiếm: áo, váy, size..." />
+        </div>
+        <select id="sortSelect" aria-label="Sắp xếp">
+          <option value="default">Sắp xếp: Mặc định</option>
+          <option value="price-asc">Giá: thấp → cao</option>
+          <option value="price-desc">Giá: cao → thấp</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="collection">
+      <div class="grid" id="productGrid">
+        <!-- Mỗi thẻ sản phẩm -->
+        <article class="card" data-name="Áo Thun" data-price="499000">
+          <img src="https://share.google/aQrjvGKMZ3CUeOOnJ" alt="Áo Thun">
+          <h3 style="margin-top:10px">Áo Thun</h3>
+          <div class="meta">
+            <div class="price">250.000₫</div>
+            <div class="tag">Nữ</div>
+          </div>
+        </article>
+
+        <article class="card" data-name="Váy hoa midi" data-price="599000">
+          <img src="https://share.google/images/qEoJ4tY72e5lxxHrj" alt="Váy hoa midi">
+          <h3 style="margin-top:10px">Váy Hoa Midi</h3>
+          <div class="meta">
+            <div class="price">599.000₫</div>
+            <div class="tag">Nữ</div>
+          </div>
+        </article>
+
+        <article class="card" data-name="Áo sơ mi trắng" data-price="349000">
+          <img src="https://share.google/rul9KJq6SPOVGdGTc" alt="Áo sơ mi trắng">
+          <h3 style="margin-top:10px">Áo Sơ Mi Trắng</h3>
+          <div class="meta">
+            <div class="price">349.000₫</div>
+            <div class="tag">Unisex</div>
+          </div>
+        </article>
+
+        <article class="card" data-name="Quần jeans rách" data-price="729000">
+          <img src="https://share.google/EF1nrj0A8eJw9jtqH" alt="Quần jeans rách">
+          <h3 style="margin-top:10px">Quần Jeans Rách</h3>
+          <div class="meta">
+            <div class="price">490.000₫</div>
+            <div class="tag">Nam</div>
+          </div>
+        </article>
+
+        <!-- Thêm thẻ sản phẩm mẫu nếu cần -->
+      </div>
+    </section>
+
+    <section id="about" style="margin-top:28px">
+      <h2>Về chúng tôi</h2>
+      <p style="margin-top:8px;color:#555">OVERDOSE là cửa hàng thời trang trực tuyến tập trung vào thiết kế tối giản và chất liệu bền vững. Mỗi sản phẩm đều được kiểm soát chặt chẽ từ thiết kế đến sản xuất.</p>
+    </section>
+
+    <section id="contact" style="margin-top:20px">
+      <h2>Liên hệ</h2>
+      <form style="margin-top:10px;display:grid;gap:8px;max-width:560px" onsubmit="event.preventDefault();alert('Gửi thành công!')">
+        <input placeholder="Lê Phạm Thanh Ngà" required style="padding:10px;border-radius:8px;border:1px solid #e6e6ef">
+        <input placeholder="Email" type="thoitrangphongcach@gmail.com" required style="padding:10px;border-radius:8px;border:1px solid #e6e6ef">
+        <textarea placeholder="Lời nhắn" rows="4" style="padding:10px;border-radius:8px;border:1px solid #e6e6ef"></textarea>
+        <button class="btn" type="submit" style="width:fit-content">Gửi</button>
+      </form>
+    </section>
+
+    <footer>
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+        <small>© 2025 VogueMini. All rights reserved.</small>
+        <div style="display:flex;gap:10px;margin-top:8px">
+          <a href="#">Chính sách</a>
+          <a href="#">Hỗ trợ</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Tìm kiếm cơ bản & sắp xếp
+    const searchInput = document.getElementById('searchInput');
+    const sortSelect = document.getElementById('sortSelect');
+    const productGrid = document.getElementById('productGrid');
+
+    function renderProducts(sortedNodes){
+      productGrid.innerHTML = '';
+      sortedNodes.forEach(n => productGrid.appendChild(n));
+    }
+
+    function getCards(){
+      return Array.from(productGrid.querySelectorAll('.card'));
+    }
+
+    searchInput.addEventListener('input', ()=>{
+      const q = searchInput.value.trim().toLowerCase();
+      const cards = getCards();
+      cards.forEach(c=>{
+        const name = c.dataset.name.toLowerCase();
+        c.style.display = name.includes(q) ? '' : 'none';
+      });
+    });
+
+    sortSelect.addEventListener('change', ()=>{
+      let cards = getCards().slice();
+      const mode = sortSelect.value;
+      if(mode === 'price-asc') cards.sort((a,b)=> +a.dataset.price - +b.dataset.price);
+      else if(mode === 'price-desc') cards.sort((a,b)=> +b.dataset.price - +a.dataset.price);
+      renderProducts(cards);
+    });
+  </script>
+</body>
+</html>
